@@ -27,7 +27,7 @@ function Navbar({ isOpen, setIsOpen }) {
             Home
           </Link>
           <Link to="/projects" onClick={closeMenu} className={location.pathname === '/projects' ? 'active-link' : ''}>
-            Drawings
+            Projects
           </Link>
           
           {/* İNSTAGRAM SVG İKONU (Görseli bozmadan ekledik) */}

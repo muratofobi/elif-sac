@@ -1,143 +1,136 @@
-/* ───────────────────────────────────────────────────────── */
-/* ── MASAÜSTÜ (SENİN ORİJİNAL YANDAN AÇILAN TASARIMIN) ── */
-/* ───────────────────────────────────────────────────────── */
-
-/* Hamburger Butonu Sabit Konumu */
+/* ── HAMBURGER BUTONU (SOL ÜST) ── */
 .nav-toggle {
+  position: fixed;
+  top: 1.25rem;
+  left: 1.25rem;
+  right: auto;
+  width: 32px;
+  height: 22px;
+  background: transparent;
+  border: none;
+  padding: 0;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  width: 35px;
-  height: 25px;
-  background: transparent;
-  border: none;
   cursor: pointer;
-  position: fixed;
-  top: 2.5rem;
-  left: 2.5rem; /* PC'de solda durur */
-  z-index: 9999;
+  z-index: 1100;
 }
 
 .nav-toggle .bar {
-  height: 2px;
   width: 100%;
-  background-color: var(--color-red);
-  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
-  border-radius: 4px;
+  height: 2px;
+  background-color: var(--color-red, #cc0000);
+  border-radius: 2px;
+  transition: transform 0.35s ease, opacity 0.25s ease, background-color 0.3s ease;
 }
 
-/* Çarpı (X) Animasyonu */
-.nav-toggle.open .bar:nth-child(1) { transform: translateY(11.5px) rotate(45deg); background-color: #fff; }
-.nav-toggle.open .bar:nth-child(2) { opacity: 0; }
-.nav-toggle.open .bar:nth-child(3) { transform: translateY(-11.5px) rotate(-45deg); background-color: #fff; }
+.nav-toggle.open .bar {
+  background-color: #ffffff;
+}
 
-/* Masaüstü Navbar: Soldan sağa açılan panel */
+.nav-toggle.open .bar:nth-child(1) {
+  transform: translateY(10px) rotate(45deg);
+}
+
+.nav-toggle.open .bar:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle.open .bar:nth-child(3) {
+  transform: translateY(-10px) rotate(-45deg);
+}
+
+/* ── MENÜ ÇEKMECESİ (SOLDAN AÇILIR - 300PX) ── */
 .navbar {
   position: fixed;
   top: 0;
-  left: -300px; /* Kapalıyken ekranın sol dışında */
-  width: 300px; /* Panelin genişliği */
+  left: -300px;
+  right: auto;
+  width: 300px;
   height: 100vh;
   background-color: #080808;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
   display: flex;
   align-items: center;
   justify-content: center;
+  z-index: 1050;
   transition: left 0.4s cubic-bezier(0.25, 1, 0.5, 1);
-  z-index: 1000;
-  border-right: 1px solid rgba(255,255,255, 0.05);
 }
 
 .navbar.active {
-  left: 0; /* Açıldığında tam sola yaslanır */
+  left: 0;
 }
 
 .nav-links {
   display: flex;
   flex-direction: column;
-  gap: 3rem;
   align-items: center;
+  gap: 1.6rem;
 }
 
 .nav-links a {
-  color: #ccc;
-  text-decoration: none;
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  letter-spacing: 0.2em;
+  font-family: var(--font-display, 'Times New Roman', serif);
+  font-size: 1.45rem;
   text-transform: uppercase;
-  transition: color 0.3s ease;
+  letter-spacing: 0.22em;
+  color: #e5e5e5;
+  text-decoration: none;
+  transition: color 0.3s ease, transform 0.3s ease;
 }
 
-.nav-links a:hover, .nav-links .active-link {
-  color: var(--color-red);
+.nav-links a:hover,
+.nav-links a.active-link {
+  color: var(--color-red, #cc0000);
 }
 
-/* SVG İkon Ayarları */
-.nav-svg-icon {
-  width: 64px;
-  height: 64px;
-  filter: invert(0.8); /* Orijinal siyah ise beyaza/griye çevirir */
-  transition: all 0.3s ease;
+.nav-social {
+  margin-top: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.85;
+  transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
-.nav-social:hover .nav-svg-icon {
-  filter: invert(0.3) sepia(1) saturate(50) hue-rotate(-50deg); /* Üzerine gelince kırmızımsı bir etki */
+.nav-social:hover {
+  opacity: 1;
   transform: scale(1.1);
 }
 
-/* ───────────────────────────────────────────────────────── */
-/* ── MOBİL VE TABLET (ÜSTTEN İNEN YENİ NESİL TASARIM) ── */
-/* ───────────────────────────────────────────────────────── */
-/* Tabletler ve Küçük Laptoplar İçin (Max 1024px) */
-@media screen and (max-width: 1024px) {
-  .nav-svg-icon {
-    width: 50px;
-    height: 50px;
-  }  
+.nav-svg-icon {
+  width: 28px;
+  height: 28px;
+  filter: invert(1);
 }
 
+/* ── MOBİL GÖRÜNÜM ── */
 @media screen and (max-width: 768px) {
-  
-  /* Butonu mobilde sağ üste veya sana uygun olan yere alıyoruz */
   .nav-toggle {
-    top: 1.5rem;
-    left: auto;
-    right: 1.5rem; /* Mobilde sağda durması UX açısından daha iyidir */
-    width: 30px;
+    top: 1.25rem;
+    left: 1.25rem;
+    width: 28px;
     height: 20px;
   }
 
-  .nav-toggle.open .bar:nth-child(1) { transform: translateY(9px) rotate(45deg); }
-  .nav-toggle.open .bar:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+  .nav-toggle.open .bar:nth-child(1) {
+    transform: translateY(9px) rotate(45deg);
+  }
 
-  /* Mobilde Soldan değil, Üstten inecek şekilde değiştiriyoruz */
+  .nav-toggle.open .bar:nth-child(3) {
+    transform: translateY(-9px) rotate(-45deg);
+  }
+
   .navbar {
-    left: 0; /* Artık solda sabit */
-    top: -100vh; /* Ekranın yukarısına saklanıyor */
-    width: 100%; /* Tam ekran genişlik */
-    height: 100vh; /* Tam ekran yükseklik */
-    background-color: rgba(5, 5, 5, 0.95);
-    backdrop-filter: blur(15px);
+    left: -100%;
+    width: 100%;
     border-right: none;
-    transition: top 0.5s cubic-bezier(0.25, 1, 0.5, 1); /* Animasyon artık 'top' değerine uygulandı */
   }
 
   .navbar.active {
-    top: 0; /* Açıldığında ekranı kaplar */
-    left: 0; 
-  }
-
-  /* Mobil Menü Yazıları Büyüyor */
-  .nav-links {
-    gap: 4rem;
+    left: 0;
   }
 
   .nav-links a {
-    font-size: 2.5rem;
-  }
-  
-  .nav-svg-icon {
-    width: 44px;
-    height: 44px;
+    font-size: 1.75rem;
   }
 }

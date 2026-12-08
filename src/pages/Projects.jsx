@@ -77,7 +77,7 @@ function Projects() {
         
       </div>
 
-      <h1 className="projects__heading">All Drawings</h1>
+      <h1 className="projects__heading">All Projects</h1>
       
       <p className="projects__subheading">
         {loading ? "Yükleniyor..." : `${projects.length} works – click to view details`}
