@@ -99,7 +99,7 @@ MY DESIGNS ARE INSPIRED BY MY PASSION FOR CINEMA AND THE DIGITAL WORLD.
           className="bottom__cat"
           loading="lazy"
         />
-        <span className="bottom__copy">© MCO</span>
+        <span className="bottom__copy">by MCO Soft</span>
       </div>
 
     </footer>
