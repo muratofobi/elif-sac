@@ -16,10 +16,27 @@ const RANDOM_MESSAGES = [
   "Emeğine sağlık, her şey kusursuz görünüyor!"
 ];
 
+const getViewportMetrics = () => {
+  if (typeof window === 'undefined') {
+    return { isMobile: false, avatarSize: 104, edgeMargin: 20, topThreshold: 190 };
+  }
+  const isMobile = window.innerWidth <= 768;
+  return {
+    isMobile,
+    avatarSize: isMobile ? 68 : 104,
+    edgeMargin: isMobile ? 14 : 24,
+    topThreshold: isMobile ? 140 : 190
+  };
+};
+
 export default function AdminCatMascot() {
-  const [pos, setPos] = useState({
-    x: typeof window !== 'undefined' ? window.innerWidth - 135 : 24,
-    y: typeof window !== 'undefined' ? window.innerHeight - 135 : 24
+  const [pos, setPos] = useState(() => {
+    if (typeof window === 'undefined') return { x: 24, y: 24 };
+    const { avatarSize, edgeMargin } = getViewportMetrics();
+    return {
+      x: window.innerWidth - avatarSize - edgeMargin,
+      y: window.innerHeight - avatarSize - edgeMargin
+    };
   });
   const [message, setMessage] = useState(WELCOME_MESSAGE);
   const [displayedText, setDisplayedText] = useState('');
@@ -81,12 +98,13 @@ export default function AdminCatMascot() {
     };
   }, []);
 
-  // Ekran boyutu değişirse kediyi içeride tut
+  // Ekran boyutu değişirse kediyi yeni boyuta göre içeride tut
   useEffect(() => {
     const handleResize = () => {
+      const { avatarSize, edgeMargin } = getViewportMetrics();
       setPos((prev) => ({
-        x: Math.min(Math.max(12, prev.x), window.innerWidth - 116),
-        y: Math.min(Math.max(12, prev.y), window.innerHeight - 116)
+        x: Math.min(Math.max(edgeMargin, prev.x), window.innerWidth - avatarSize - edgeMargin),
+        y: Math.min(Math.max(edgeMargin, prev.y), window.innerHeight - avatarSize - edgeMargin)
       }));
     };
     window.addEventListener('resize', handleResize);
@@ -113,8 +131,15 @@ export default function AdminCatMascot() {
       movedRef.current = true;
     }
 
-    const nextX = Math.min(Math.max(12, e.clientX - dragOffset.current.x), window.innerWidth - 116);
-    const nextY = Math.min(Math.max(12, e.clientY - dragOffset.current.y), window.innerHeight - 116);
+    const { avatarSize, edgeMargin } = getViewportMetrics();
+    const nextX = Math.min(
+      Math.max(edgeMargin, e.clientX - dragOffset.current.x),
+      window.innerWidth - avatarSize - edgeMargin
+    );
+    const nextY = Math.min(
+      Math.max(edgeMargin, e.clientY - dragOffset.current.y),
+      window.innerHeight - avatarSize - edgeMargin
+    );
     setPos({ x: nextX, y: nextY });
   };
 
@@ -125,8 +150,18 @@ export default function AdminCatMascot() {
     }
   };
 
-  const isLeftHalf = typeof window !== 'undefined' && pos.x < window.innerWidth / 2;
-  const isTopEdge = pos.y < 190;
+  const { isMobile, avatarSize, topThreshold } = getViewportMetrics();
+  const isLeftHalf = typeof window !== 'undefined' && pos.x + avatarSize / 2 < window.innerWidth / 2;
+  const isTopEdge = pos.y < topThreshold;
+
+  // Balonun sürüklenen konuma göre ekran dışına taşmasını engelle
+  const maxBubbleWidth =
+    typeof window !== 'undefined'
+      ? Math.min(
+          isMobile ? 245 : 340,
+          isLeftHalf ? window.innerWidth - pos.x - 16 : pos.x + avatarSize - 16
+        )
+      : 245;
 
   return (
     <div
@@ -142,6 +177,7 @@ export default function AdminCatMascot() {
           className={`cat-speech-bubble ${isLeftHalf ? 'align-left' : 'align-right'} ${
             isTopEdge ? 'align-bottom' : 'align-top'
           }`}
+          style={{ maxWidth: `${maxBubbleWidth}px` }}
         >
           <span>{displayedText}</span>
           <span className={`typewriter-cursor ${isTyping ? 'typing' : ''}`}>▌</span>
@@ -149,7 +185,7 @@ export default function AdminCatMascot() {
       )}
 
       <div className={`cat-avatar ${isPopping ? 'pop' : ''}`}>
-        <svg viewBox="0 0 64 64" width="74" height="74" fill="none">
+        <svg viewBox="0 0 64 64" fill="none">
           {/* Kulaklar */}
           <path d="M14 26L10 10L25 18Z" fill="#2B2623" />
           <path d="M50 26L54 10L39 18Z" fill="#2B2623" />
