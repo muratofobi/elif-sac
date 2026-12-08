@@ -362,3 +362,154 @@ input[type="file"].admin__input {
   background: var(--color-red-dark);
   color: white;
 }
+/* ── GİRİŞ EKRANI (KOYU & VURUCU TEMA) ── */
+.admin__login-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem 1rem 4rem;
+}
+
+.admin__login-card {
+  width: 100%;
+  max-width: 460px;
+  background-color: #2b0c0e; /* Koyu bordo / oxblood */
+  border: 1px solid #6b1d22;
+  padding: 2.75rem 2.5rem;
+  box-shadow: 0 20px 50px rgba(43, 12, 14, 0.25);
+}
+
+.admin__login-card .admin__card-title {
+  color: #fcebe9;
+  border-bottom: 1px solid rgba(252, 235, 233, 0.2);
+  padding-bottom: 1rem;
+  margin-bottom: 1.75rem;
+  letter-spacing: 0.08em;
+}
+
+.admin__login-card .admin__label {
+  color: rgba(252, 235, 233, 0.85);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.admin__login-card .admin__input {
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(252, 235, 233, 0.3);
+  color: #ffffff;
+  padding: 0.85rem 1rem;
+  font-size: 1rem;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.admin__login-card .admin__input:focus {
+  outline: none;
+  border-color: #f7d7d4;
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.admin__login-error {
+  color: #ff8a8a;
+  font-size: 0.9rem;
+  margin: 0.75rem 0 1rem;
+}
+
+.admin__login-btn {
+  width: 100%;
+  margin-top: 1.25rem;
+  padding: 1rem 1.5rem;
+  background-color: #f7d7d4;
+  color: #2b0c0e;
+  border: none;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.admin__login-btn:hover:not(:disabled) {
+  background-color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.admin__login-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.admin__login-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ── ADMİN PANELİ KAYDET / YAYINLA BUTONU ── */
+.admin .btn-modern {
+  background-color: #2b0c0e;
+  color: #fcebe9;
+  border: 1px solid #2b0c0e;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.admin .btn-modern svg {
+  stroke: #fcebe9;
+}
+
+.admin .btn-modern:hover:not(:disabled) {
+  background-color: #6b1d22;
+  border-color: #6b1d22;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.admin .btn-modern:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ── ALT ÇIKIŞ YAP BUTONU ── */
+.admin__footer {
+  display: flex;
+  justify-content: center;
+  margin-top: 3rem;
+  padding-bottom: 3rem;
+}
+
+.admin__logout-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  padding: 1rem 2.75rem;
+  background-color: #2b0c0e;
+  color: #fcebe9;
+  border: 1px solid #2b0c0e;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.admin__logout-btn svg {
+  width: 18px;
+  height: 18px;
+  stroke: #fcebe9;
+}
+
+.admin__logout-btn:hover {
+  background-color: #6b1d22;
+  border-color: #6b1d22;
+  color: #ffffff;
+  transform: translateY(-1px);
+}

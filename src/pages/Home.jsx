@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
+import TempleHero       from '../components/TempleHero.jsx'
 import Hero           from '../components/Hero.jsx'
 import FeaturedSlider from '../components/FeaturedSlider.jsx'
 import BottomSections from '../components/BottomSections.jsx'

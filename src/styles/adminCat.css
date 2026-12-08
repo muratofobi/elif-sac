@@ -1,0 +1,114 @@
+@import url('https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Pixelify+Sans:wght@400;600&display=swap');
+
+.cat-mascot-wrapper {
+  position: fixed;
+  z-index: 9999;
+  user-select: none;
+  touch-action: none;
+  cursor: grab;
+  animation: catFloat 3.2s ease-in-out infinite;
+}
+
+.cat-mascot-wrapper.dragging {
+  cursor: grabbing;
+  animation: none;
+}
+
+.cat-avatar {
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  background: #fffaf5;
+  border: 3px solid #2b2623;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cat-avatar:hover {
+  transform: scale(1.06);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+}
+
+.cat-avatar.pop {
+  transform: scale(1.13);
+}
+
+.cat-speech-bubble {
+  position: absolute;
+  width: max-content;
+  max-width: 340px;
+  min-width: 120px;
+  padding: 14px 18px;
+  background: #2b2623;
+  color: #fffaf5;
+  font-family: 'Pixelify Sans', 'Courier Prime', 'Courier New', monospace;
+  font-size: 16.5px;
+  line-height: 1.45;
+  letter-spacing: 0.3px;
+  border: 2px solid #e8998d;
+  border-radius: 14px;
+  box-shadow: 4px 4px 0px rgba(43, 38, 35, 0.35), 0 10px 24px rgba(0, 0, 0, 0.22);
+  pointer-events: none;
+  animation: bubbleFadeIn 0.25s ease-out;
+}
+
+.cat-speech-bubble.align-top {
+  bottom: 118px;
+}
+
+.cat-speech-bubble.align-bottom {
+  top: 118px;
+}
+
+.cat-speech-bubble.align-right {
+  right: 0;
+}
+
+.cat-speech-bubble.align-left {
+  left: 0;
+}
+
+.typewriter-cursor {
+  display: inline-block;
+  margin-left: 3px;
+  color: #e8998d;
+  font-size: 15px;
+  animation: cursorBlink 0.75s steps(1) infinite;
+}
+
+.typewriter-cursor.typing {
+  animation: none;
+  opacity: 1;
+}
+
+@keyframes cursorBlink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+@keyframes catFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes bubbleFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
