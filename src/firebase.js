@@ -1,7 +1,6 @@
 import { initializeApp } from "firebase/app";
 import { getFirestore } from "firebase/firestore";
 import { getAuth } from "firebase/auth";
-import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "firebase/app-check";
 
 const firebaseConfig = {
   apiKey: "AIzaSyBhqNazcl4OwZIV3QpYwVYZiarvfEWvcUQ",
@@ -14,15 +13,6 @@ const firebaseConfig = {
 };
 
 const app = initializeApp(firebaseConfig);
-
-if (window.location.hostname === "localhost") {
-  self.FIREBASE_APPCHECK_DEBUG_TOKEN = true;
-}
-
-initializeAppCheck(app, {
-  provider: new ReCaptchaEnterpriseProvider('6Le9C0IuAAAAABwgXjKH_DB92DH5-4xTqPlgKC_u'),
-  isTokenAutoRefreshEnabled: true
-});
 
 export const db = getFirestore(app);
 export const auth = getAuth(app);
